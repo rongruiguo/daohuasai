@@ -1,0 +1,12 @@
+# Netlify 部署配置
+# 静态页面在仓库根目录，直接发布根目录即可；接口走 netlify/functions 下的 Serverless 函数
+
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# 本地用 netlify dev 调试时，函数会自动挂在 /api/* 上；
+# 线上由函数文件里的 config.path 直接接管 /api/chat 与 /api/health，无需额外重写规则
