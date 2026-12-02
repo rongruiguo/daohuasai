@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>刀画数字档案 | 非遗刀画项目级素材库</title>
+  <meta name="description" content="非遗刀画数字档案：作品素材库、资料库与档案库，支持分类检索、关键词搜索与大模型智能问答。" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <!-- 思源宋体：国风排版的主要字体，加载失败会自动回落到系统宋体 -->
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" />
+</head>
+<body>
+
+  <!-- ================= 顶部导航（四个页面共用同一套结构） ================= -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-seal">刀</span>
+        <span class="brand-text">
+          <strong>刀画数字档案</strong>
+          <em>KNIFE PAINTING ARCHIVE</em>
+        </span>
+      </a>
+      <nav class="nav">
+        <a class="nav-link is-active" href="index.html">首页</a>
+        <a class="nav-link" href="works.html">作品库</a>
+        <a class="nav-link" href="chat.html">智能问答</a>
+        <a class="nav-link" href="#about">项目说明</a>
+      </nav>
+      <a class="btn-ghost" href="chat.html">AI 问答 →</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= 首屏 ================= -->
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">非物质文化遗产 · 数字档案</span>
+          <h1 class="hero-title">以刀代笔，<br /><span>为刀画留档</span></h1>
+          <p class="hero-sub">
+            把散落在画室、展馆与传承人手里的刀画作品，整理成可检索、可讲解、可长期保存的数字档案。
+            作品素材库、资料库、档案库三库合一，并接入大模型做智能问答。
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="works.html">浏览作品库</a>
+            <a class="btn-ghost" href="chat.html">向 AI 提问刀画</a>
+          </div>
+        </div>
+
+        <!-- 右侧三张叠放的画作：内容由 home.js 填充 -->
+        <div class="hero-gallery" id="heroGallery"></div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <!-- ================= 数据概览（数字由 data.js 自动统计） ================= -->
+      <section class="stats" id="stats">
+        <div class="stat"><span class="stat-num" id="statTotal">0</span><span class="stat-label">件入档作品</span></div>
+        <div class="stat"><span class="stat-num" id="statCats">0</span><span class="stat-label">个题材分类</span></div>
+        <div class="stat"><span class="stat-num" id="statYears">0</span><span class="stat-label">创作年代跨度</span></div>
+        <div class="stat"><span class="stat-num" id="statTech">0</span><span class="stat-label">种刀画技法</span></div>
+      </section>
+
+      <!-- ================= 精选作品 ================= -->
+      <section class="section" id="featured">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Selected Works</span>
+            <h2 class="section-title">精选入档作品</h2>
+            <p class="section-desc">从雪景到民俗，每一件都标注了尺寸、材质与刀法要点，点开可看大图与档案详情。</p>
+          </div>
+          <a class="link-more" href="works.html">全部作品 →</a>
+        </div>
+        <div class="works-grid" id="featuredGrid"></div>
+      </section>
+
+      <!-- ================= 分类入口 ================= -->
+      <section class="section" id="categories">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Categories</span>
+            <h2 class="section-title">按题材进入</h2>
+            <p class="section-desc">刀画的题材相对集中，先按大类找，再用关键词缩小范围，是最顺手的路径。</p>
+          </div>
+        </div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </section>
+
+      <!-- ================= AI 问答入口 ================= -->
+      <section class="section">
+        <div class="ai-band">
+          <div>
+            <h3>不知道从哪看起？直接问它</h3>
+            <p>“雪景的留白是怎么刮出来的？”“长白霁雪和冰河落日在技法上有什么区别？”——基于馆内档案回答，并给出出处。</p>
+          </div>
+          <a class="btn-primary" href="chat.html">进入智能问答</a>
+        </div>
+      </section>
+
+      <!-- ================= 项目说明 ================= -->
+      <section class="section" id="about">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">About The Project</span>
+            <h2 class="section-title">这套档案做了什么</h2>
+            <p class="section-desc">课程演示版本，纯前端 + 一个大模型接口，没有数据库也能完整跑通。</p>
+          </div>
+        </div>
+        <div class="about-grid">
+          <div class="about-item">
+            <h4>三库合一</h4>
+            <p>作品素材（图 + 元信息）、资料（技法与题材说明）、档案（来源与保存状况）放在同一套数据模型里，检索时一次命中。</p>
+          </div>
+          <div class="about-item">
+            <h4>可检索</h4>
+            <p>分类筛选 + 关键词搜索双通道，标题、作者、年代、标签、技法、描述全字段参与匹配，命中词会高亮。</p>
+          </div>
+          <div class="about-item">
+            <h4>可讲解</h4>
+            <p>接入 DeepSeek，先把相关档案检索出来再喂给模型，回答有依据、能溯源，减少"一本正经胡说"。</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ================= 页脚 ================= -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="f-brand"><span class="brand-seal" style="width:28px;height:28px;font-size:14px;">刀</span>刀画数字档案</div>
+      <div class="footer-links">
+        <a href="index.html">首页</a>
+        <a href="works.html">作品库</a>
+        <a href="chat.html">智能问答</a>
+      </div>
+      <div>课程演示项目 · 数据为模拟示例，非真实藏品</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>

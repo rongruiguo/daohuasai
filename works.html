@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>作品库 | 刀画数字档案</title>
+  <meta name="description" content="刀画作品库：按题材筛选、关键词搜索，查看每件作品的尺寸、材质、技法与档案信息。" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" />
+</head>
+<body>
+
+  <!-- ================= 顶部导航 ================= -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-seal">刀</span>
+        <span class="brand-text">
+          <strong>刀画数字档案</strong>
+          <em>KNIFE PAINTING ARCHIVE</em>
+        </span>
+      </a>
+      <nav class="nav">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link is-active" href="works.html">作品库</a>
+        <a class="nav-link" href="chat.html">智能问答</a>
+        <a class="nav-link" href="index.html#about">项目说明</a>
+      </nav>
+      <a class="btn-ghost" href="chat.html">AI 问答 →</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= 页头 ================= -->
+    <section class="page-head">
+      <div class="wrap">
+        <span class="eyebrow">Works Archive</span>
+        <h1 class="page-title">作品库</h1>
+        <p class="section-desc">按题材筛选，或直接输入关键词。搜索范围覆盖标题、作者、年代、材质、技法、标签与作品描述。</p>
+      </div>
+    </section>
+
+    <!-- ================= 筛选工具条 ================= -->
+    <div class="toolbar">
+      <div class="wrap toolbar-inner">
+        <div class="search-box">
+          <!-- 输入即搜，带 150ms 防抖；按 Esc 清空 -->
+          <input id="searchInput" type="search" placeholder="搜作品名、标签或技法" autocomplete="off" />
+          <span class="search-icon">⌕</span>
+        </div>
+        <!-- 分类胶囊由 works.js 生成 -->
+        <div class="chips" id="chipGroup"></div>
+        <select class="sort-select" id="sortSelect" aria-label="排序方式">
+          <option value="default">默认排序</option>
+          <option value="year-asc">年代：早 → 晚</option>
+          <option value="year-desc">年代：晚 → 早</option>
+          <option value="title">按名称排序</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <!-- 结果统计行 -->
+      <div class="result-bar">
+        <div id="resultText">共 <strong>0</strong> 件作品</div>
+        <button class="reset" id="resetBtn" type="button">清除筛选条件</button>
+      </div>
+
+      <!-- 作品卡片网格 -->
+      <div class="works-grid" id="worksGrid"></div>
+
+      <!-- 空状态：无结果时显示 -->
+      <div class="empty" id="emptyState" style="display:none;">
+        <div class="empty-char">空</div>
+        <p>没有找到匹配的作品，换个关键词或清空筛选试试。</p>
+        <button class="btn-ghost" id="emptyReset" type="button">看全部作品</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= 页脚 ================= -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="f-brand"><span class="brand-seal" style="width:28px;height:28px;font-size:14px;">刀</span>刀画数字档案</div>
+      <div class="footer-links">
+        <a href="index.html">首页</a>
+        <a href="works.html">作品库</a>
+        <a href="chat.html">智能问答</a>
+      </div>
+      <div>课程演示项目 · 数据为模拟示例，非真实藏品</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/works.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "knife-painting-archive",
+  "version": "1.0.0",
+  "private": true,
+  "description": "非遗刀画数字档案：作品素材库 / 资料库 / 档案库 + 大模型智能问答（课程演示项目）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "knife-painting",
+    "intangible-cultural-heritage",
+    "digital-archive",
+    "deepseek"
+  ],
+  "license": "MIT"
+}

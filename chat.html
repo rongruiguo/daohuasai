@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>智能问答 | 刀画数字档案</title>
+  <meta name="description" content="基于馆藏刀画档案的智能问答：先检索档案，再交给大模型作答，回答可溯源。" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-seal">刀</span>
+        <span class="brand-text">
+          <strong>刀画数字档案</strong>
+          <em>KNIFE PAINTING ARCHIVE</em>
+        </span>
+      </a>
+      <nav class="nav">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link" href="works.html">作品库</a>
+        <a class="nav-link is-active" href="chat.html">智能问答</a>
+        <a class="nav-link" href="index.html#about">项目说明</a>
+      </nav>
+      <a class="btn-ghost" href="works.html">作品库 →</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="page-head">
+        <span class="eyebrow">AI Curator</span>
+        <h1 class="page-title">智能问答</h1>
+        <p class="section-desc">
+          先在你的问题里检索最相关的档案，再把这几件作品的资料交给大模型作答。
+          回答末尾会列出参考了哪几件档案，点进去就能核对。
+        </p>
+      </section>
+
+      <div class="chat-layout">
+        <!-- ================= 左：对话面板 ================= -->
+        <div class="chat-panel">
+          <div class="chat-panel-head">
+            <span class="who">
+              <span class="dot is-offline" id="statusDot"></span>
+              <span id="statusText">正在检测连接…</span>
+            </span>
+            <button class="ghost-mini" id="clearBtn" type="button">清空对话</button>
+          </div>
+
+          <div class="chat-log" id="chatLog">
+            <!-- 提示条：由 chat.js 控制显示 -->
+            <div id="bannerBox"></div>
+
+            <!-- 开场白 -->
+            <div class="msg msg-ai">
+              <div class="msg-avatar">刀</div>
+              <div class="msg-body">
+                <div class="bubble">
+                  <p>你好，我是这套档案的讲解员。</p>
+                  <p>可以问技法（“雪是怎么刮白的”）、问作品（“《长白霁雪》的看点”）、也可以让我对比两件作品。答不上来的，我会直接说档案里没有。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="composer" id="composerForm">
+            <div class="composer-row">
+              <textarea id="questionInput" rows="1"
+                placeholder="例如：刀画里的“留白”是怎么刮出来的？"></textarea>
+              <button class="send" id="sendBtn" type="submit">发送</button>
+            </div>
+            <div class="composer-tip">
+              <span>Enter 发送 · Shift + Enter 换行</span>
+              <span id="modeHint">离线演示模式</span>
+            </div>
+          </form>
+        </div>
+
+        <!-- ================= 右：设置与示例 ================= -->
+        <aside>
+          <div class="side-card">
+            <h4>模型设置</h4>
+            <div class="field">
+              <label for="apiKeyInput">DeepSeek API Key</label>
+              <input id="apiKeyInput" type="password" placeholder="sk-…（不填则用离线演示）" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="modelSelect">模型</label>
+              <select id="modelSelect">
+                <option value="deepseek-chat">deepseek-chat（通用对话）</option>
+                <option value="deepseek-reasoner">deepseek-reasoner（推理模型）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="endpointInput">接口地址</label>
+              <input id="endpointInput" type="text" />
+            </div>
+            <div class="row">
+              <button class="ghost-mini" id="saveConfigBtn" type="button">保存设置</button>
+              <button class="ghost-mini" id="clearConfigBtn" type="button">清除 Key</button>
+            </div>
+            <p class="side-note">
+              Key 只存在本机浏览器 <code>localStorage</code>，不上传任何第三方。
+              接口默认走本机 <code>server.js</code> 代理（<code>/api/chat</code>），由它转发到 DeepSeek，浏览器不直接跨域。
+            </p>
+          </div>
+
+          <div class="side-card">
+            <h4>试一试</h4>
+            <div class="qs" id="quickQuestions">
+              <button class="q-btn" type="button">刀画里的“留白”是怎么刮出来的？</button>
+              <button class="q-btn" type="button">《长白霁雪》和《冰河落日》有什么区别？</button>
+              <button class="q-btn" type="button">第一次看刀画，先看哪几件？</button>
+              <button class="q-btn" type="button">雪景题材为什么最能代表刀画？</button>
+              <button class="q-btn" type="button">“堆色”和“罩染”分别适合什么画面？</button>
+            </div>
+          </div>
+
+          <div class="side-card">
+            <h4>它是怎么回答的</h4>
+            <p class="side-note" style="margin-top:0;">
+              ① 把你的问题切成关键词，和 12 件作品的标题、标签、技法、描述比对，取出最相关的 3 件；
+              ② 把这 3 件的档案字段拼进系统提示词；
+              ③ 调用 DeepSeek 生成回答，并记录引用了哪几件。
+              所以它答的是"馆里有什么"，不是泛泛的百科。
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="f-brand"><span class="brand-seal" style="width:28px;height:28px;font-size:14px;">刀</span>刀画数字档案</div>
+      <div class="footer-links">
+        <a href="index.html">首页</a>
+        <a href="works.html">作品库</a>
+        <a href="chat.html">智能问答</a>
+      </div>
+      <div>课程演示项目 · 数据为模拟示例，非真实藏品</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Render Blueprint —— 用 Render 的 Blueprint 功能可一键按此配置建服务
+# 走控制台手动 New Web Service 的话，本文件不参与，按 README 里填 build/start 即可
+services:
+  - type: web
+    name: knife-painting-archive
+    runtime: node
+    plan: free                 # 免费实例，15 分钟无访问会休眠，首次访问需等几十秒
+    region: singapore          # 就近节点
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: DEEPSEEK_API_KEY
+        sync: false            # 值在 Render 控制台填，不进仓库

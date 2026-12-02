@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>作品详情 | 刀画数字档案</title>
+  <meta name="description" content="刀画作品详情：查看大图、档案信息、技法要点与同题材作品。" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-seal">刀</span>
+        <span class="brand-text">
+          <strong>刀画数字档案</strong>
+          <em>KNIFE PAINTING ARCHIVE</em>
+        </span>
+      </a>
+      <nav class="nav">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link is-active" href="works.html">作品库</a>
+        <a class="nav-link" href="chat.html">智能问答</a>
+        <a class="nav-link" href="index.html#about">项目说明</a>
+      </nav>
+      <a class="btn-ghost" href="chat.html">AI 问答 →</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <!-- 面包屑：作品库 / 题材 / 作品名 -->
+      <nav class="crumbs" id="crumbs">
+        <a href="index.html">首页</a><span class="sep">/</span>
+        <a href="works.html">作品库</a><span class="sep">/</span>
+        <span id="crumbCurrent">作品详情</span>
+      </nav>
+
+      <!-- 详情主体：左图右档案 -->
+      <article class="detail-layout" id="detailLayout">
+        <!-- 左：画作 -->
+        <div class="detail-figure">
+          <img id="bigImage" alt="作品大图" />
+          <div class="figure-hint">
+            <span id="imageTip">点击图片可放大查看</span>
+            <span class="zoom">⤢ 放大</span>
+          </div>
+        </div>
+
+        <!-- 右：档案信息 -->
+        <div class="detail-info">
+          <div class="detail-head">
+            <span class="eyebrow" id="dCategory">题材</span>
+            <h1 class="detail-title" id="dTitle">作品名称</h1>
+            <p class="detail-sub" id="dSub">作者 · 年代 · 尺寸</p>
+            <table class="meta-table"><tbody id="metaTable"></tbody></table>
+          </div>
+
+          <section class="detail-section">
+            <h3>作品简述</h3>
+            <p id="dDesc"></p>
+          </section>
+
+          <section class="detail-section">
+            <h3>技法要点</h3>
+            <ul class="highlight-list" id="dHighlights"></ul>
+          </section>
+
+          <section class="detail-section">
+            <h3>关键词</h3>
+            <div class="work-tags" id="dTags"></div>
+          </section>
+        </div>
+      </article>
+
+      <!-- 上一件 / 下一件 -->
+      <nav class="detail-nav" id="detailNav"></nav>
+
+      <!-- 同题材作品 -->
+      <section class="related">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Related Works</span>
+            <h2 class="section-title">同题材作品</h2>
+          </div>
+          <a class="link-more" href="works.html">回到作品库 →</a>
+        </div>
+        <div class="works-grid" id="relatedGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="f-brand"><span class="brand-seal" style="width:28px;height:28px;font-size:14px;">刀</span>刀画数字档案</div>
+      <div class="footer-links">
+        <a href="index.html">首页</a>
+        <a href="works.html">作品库</a>
+        <a href="chat.html">智能问答</a>
+      </div>
+      <div>课程演示项目 · 数据为模拟示例，非真实藏品</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/detail.js"></script>
+</body>
+</html>
