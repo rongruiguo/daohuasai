@@ -38,6 +38,13 @@
 ├── detail.html             作品详情（按 ?id= 取值）
 ├── chat.html               智能问答
 ├── server.js               本地静态服务 + DeepSeek 代理（零依赖）
+├── package.json            npm start 入口（Node ≥ 18）
+├── netlify.toml            Netlify 部署配置（发布目录 / 函数目录）
+├── netlify/functions/      线上接口（Serverless 函数，本地运行时用不到）
+│   ├── chat.mjs           POST /api/chat   转发 DeepSeek（流式透传）
+│   └── health.mjs         GET  /api/health 健康检查
+├── render.yaml             Render 部署配置（备用方案，未采用：该平台现要求绑卡验证）
+├── .gitignore              忽略 node_modules / .env 等
 ├── README.md               本文件
 └── assets/
     ├── css/
@@ -103,7 +110,56 @@ $env:PORT=5174; node server.js
 
 ---
 
-## 四、DeepSeek 接入说明
+## 三·五、线上部署（Netlify，已上线）
+
+线上地址：**https://daohuasai.netlify.app**
+
+### 本地和线上的差别
+
+本地靠 `server.js` 起服务、代理 `/api/chat`；线上没有 Node 常驻进程，
+同样的事由 `netlify/functions/` 下的两个 Serverless 函数接手，路径不变，
+所以前端代码一行都不用改：
+
+| 能力 | 本地 | 线上 |
+| --- | --- | --- |
+| 静态页面 | `server.js` 直接读文件 | Netlify CDN |
+| `POST /api/chat` | `server.js` 转发 | `netlify/functions/chat.mjs` |
+| `GET /api/health` | `server.js` 返回 | `netlify/functions/health.mjs` |
+
+### 部署方式（三选一）
+
+**方式 1：Netlify 页面 + GitHub（推代码自动部署，推荐）**
+
+1. 登录 app.netlify.com → Add new site → Import an existing project → GitHub
+2. 授权后选仓库 `rongruiguo/daohuasai`，分支 `main`
+3. 构建设置会被 `netlify.toml` 自动填好（发布目录 `.`、函数目录 `netlify/functions`）
+4. 点 Deploy，之后每次 `git push` 都会自动重新部署
+
+**方式 2：命令行（改完代码立即上线）**
+
+```bash
+npm i -g netlify-cli
+netlify login
+netlify deploy --prod --dir . --functions netlify/functions
+```
+
+**方式 3：手动上传（注意函数会丢）**
+
+控制台拖拽上传 zip 只会发布静态文件，`/api/*` 会 404。
+要带函数必须走方式 1 或方式 2。
+
+### 配 DeepSeek Key（两种，任选）
+
+- **平台环境变量（推荐）**：Site configuration → Environment variables →
+  新增 `DEEPSEEK_API_KEY`，值填 `sk-xxxx`，Scope 选 All → 保存后
+  在 Deploys 里点 Trigger deploy 重新部署一次。
+  之后 `/api/health` 会返回 `serverKey: true`，问答页自动进在线模式，前端不用填 Key。
+- **页面临时填**：打开问答页 → 右侧「模型设置」填入 Key，存在浏览器本地，
+  只对当前浏览器有效，适合临时演示。
+
+> Key 只在服务端使用，`/api/health` 只返回"有没有配"，不会把 Key 发到前端。
+
+
 
 ### 1. 拿 Key
 
